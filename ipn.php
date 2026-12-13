@@ -1,4 +1,4 @@
-<?php
+<?php // error_reporting(E_ALL); ini_set('display_errors',1);
 //
 $debug = 0; // time(); // ON : time() - OFF : 0
 // 1 - CONFIG
@@ -247,7 +247,8 @@ function mailAdmin($tit, $msg, $bottom, $top, $url=false, $attach=false) {
 			$phm->Port = 587; 
 			$phm->Host = ($news['met']=='gmail'?'smtp.gmail.com':$news['gmh']); // 'smtp.gmail.com'...
 			$phm->Username = $news['gma'];
-			$phm->Password = utf8_encode($news['gmp']);
+			//$phm->Password = utf8_encode($news['gmp']); // Deprecated PHP 8.2
+			$phm->Password = mb_convert_encoding($news['gmp'], 'UTF-8', 'Windows-1252');
 		}
 		if($phm->Send()) return true;
 		else return false;
@@ -300,7 +301,8 @@ function mailUser($dest, $tit, $msg, $bottom, $top, $url=false, $attach=false) {
 			$phm->Port = 587; 
 			$phm->Host = ($news['met']=='gmail'?'smtp.gmail.com':$news['gmh']); // 'smtp.gmail.com'...
 			$phm->Username = $news['gma'];
-			$phm->Password = utf8_encode($news['gmp']);
+			// $phm->Password = utf8_encode($news['gmp']);
+			$phm->Password = mb_convert_encoding($news['gmp'], 'UTF-8', 'Windows-1252');
 		}
 		if($phm->Send()) return true;
 		else return false;
